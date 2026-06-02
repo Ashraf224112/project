@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Calculator</title>
+    <style>
+        body {
+            margin: 0; padding: 20px; display: flex;
+            justify-content: center; align-items: center;
+            min-height: 100vh; background-color: #f5f5f5;
+        }
+        form { width: 100%; max-width: 320px; }
+        table { width: 100%; border: 5px solid #333; border-collapse: collapse; background-color: #fff; }
+        td { padding: 5px; }
+        input {
+            width: 100%; height: 60px; font-size: 24px;
+            box-sizing: border-box; cursor: pointer;
+        }
+        input[name="display"] { text-align: right; cursor: text; }
+    </style>
+</head>
+<body>
+    <form name="calcForm">
+        <table>
+            <tr><td colspan="4"><input type="text" name="display" readonly></td></tr>
+            <tr>
+                <td><input type="button" value="1" onclick="calcForm.display.value += '1'"></td>
+                <td><input type="button" value="2" onclick="calcForm.display.value += '2'"></td>
+                <td><input type="button" value="3" onclick="calcForm.display.value += '3'"></td>
+                <td><input type="button" value="+" onclick="calcForm.display.value += '+'"></td>
+            </tr>
+            <tr>
+                <td><input type="button" value="4" onclick="calcForm.display.value += '4'"></td>
+                <td><input type="button" value="5" onclick="calcForm.display.value += '5'"></td>
+                <td><input type="button" value="6" onclick="calcForm.display.value += '6'"></td>
+                <td><input type="button" value="-" onclick="calcForm.display.value += '-'"></td>
+            </tr>
+            <tr>
+                <td><input type="button" value="7" onclick="calcForm.display.value += '7'"></td>
+                <td><input type="button" value="8" onclick="calcForm.display.value += '8'"></td>
+                <td><input type="button" value="9" onclick="calcForm.display.value += '9'"></td>
+                <td><input type="button" value="*" onclick="calcForm.display.value += '*'"></td>
+            </tr>
+            <tr>
+                <td><input type="button" value="C" onclick="calcForm.display.value = ''"></td>
+                <td><input type="button" value="0" onclick="calcForm.display.value += '0'"></td>
+                <td><input type="button" value="=" onclick="calcForm.display.value = eval(calcForm.display.value)"></td>
+                <td><input type="button" value="/" onclick="calcForm.display.value += '/'"></td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>

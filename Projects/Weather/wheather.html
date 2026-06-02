@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            /* background-image: url(weather.jpg); */
+            background-image: url(https://t4.ftcdn.net/jpg/02/66/38/15/360_F_266381525_alVrbw15u5EjhIpoqqa1eI5ghSf7hpz7.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .container{
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 12px;
+            border: 1px solid black;
+            border-radius: 10px;
+            margin: 150px;
+            width: 320px;
+        }
+
+        h1{
+            padding-top: 15px;
+            padding-bottom: 30px;
+            color: white;
+        }
+
+        .container-fluid{
+            /* display: flex;
+            justify-content: space-between; */
+            padding-bottom: 20px;
+        }
+
+        #location{
+            border-radius: 10px;
+            width: 70%;
+            padding: 10px;
+            background-color: azure;
+        }
+
+        #search{
+            background-color: lightblue;
+            cursor: pointer;
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 10px;
+            width: 20%;
+        }
+
+        .output,h2{
+            color: white;
+        }
+
+    </style>
+</head>
+<body class="bb">
+
+    <div class="container">
+        <h1>Weather Report</h1>
+        <div class="container-fluid">
+            <input type="text" id="location" placeholder=" Enter City Name"> <br>
+            <button id="search" onclick="fetchWeather()">Search</button>
+        </div>
+        <div class="output">
+            <h2>Weather Details</h2><br>
+            <div id="result"></div>
+        </div>
+    </div>
+    
+    <script>
+
+         const apiKey = '7baedf95c394f45accb45ff5053d8092'
+         const locationn = document.getElementById('location');
+        
+
+
+        search.addEventListener('click', fetchWeather)
+
+                 async function fetchWeather() {
+            const location = locationn.value;
+
+    const url = `https://api.openweathermap.org/data/2.5/weather?q=${location}&appid=${apiKey}&units=metric`
+
+            try {
+                const response = await fetch(url)
+                const data = await response.json() 
+
+                console.log(data)
+             displayWeather(data)
+            } catch (error) {
+                result.innerHTML = `<p>Location Not Found<p><br>`
+            }
+            
+        }
+
+        function displayWeather(data){
+            const {name, main, weather} = data
+            result.innerHTML = `
+            <p>Location: ${name}<p><br>
+                <p>Temperature: ${main.temp} C<p><br>
+                    <p>Weather: ${weather[0].description}<p><br>
+                        <p>Humidity: ${main.humidity}%<p><br>
+            `
+            
+        }
+
+
+    </script>
+</body>
+</html>
