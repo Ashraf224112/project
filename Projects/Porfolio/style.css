@@ -1,0 +1,199 @@
+/* Base Reset & Variables */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-color: #2563eb;
+    --dark-bg: #0f172a;
+    --light-bg: #f8fafc;
+    --text-dark: #1e293b;
+    --text-light: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+}
+
+/* Header & Mobile Toggle Navigation */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    background-color: var(--text-light);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.navbar {
+    display: none; /* Hidden by default on small mobile screens */
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--text-light);
+    padding: 1rem 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.navbar.active {
+    display: flex; /* Script toggles this display mode on click */
+}
+
+.nav-link {
+    padding: 1rem 5%;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    height: 3px;
+    width: 100%;
+    background-color: var(--text-dark);
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+/* Hero Section Styles */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content span {
+    color: var(--primary-color);
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: #475569;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+/* Flexible Projects Grid Section */
+.projects-section {
+    padding: 5rem 5%;
+}
+
+.projects-section h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 Column fallback layout for mobile viewports */
+    gap: 2rem;
+}
+
+.project-card {
+    background-color: var(--text-light);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    height: 250px;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+    background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.7));
+}
+
+.project-info {
+    color: var(--text-light);
+}
+
+/* ==========================================================================
+   Responsive Media Queries (Progressive Enhancement Framework)
+   ========================================================================== */
+
+/* Tablet & Smaller Laptops Breakpoint */
+@media screen and (min-width: 768px) {
+    .menu-toggle {
+        display: none; /* Hide the mobile toggle bar */
+    }
+
+    .navbar {
+        display: flex; /* Force persistent visible layout */
+        flex-direction: row;
+        position: static;
+        width: auto;
+        box-shadow: none;
+        padding: 0;
+    }
+
+    .nav-link {
+        padding: 0 1.5rem;
+    }
+
+    .hero-content h1 {
+        font-size: 3.5rem;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr); /* Automatically scales into 2 columns */
+    }
+}
+
+/* Medium to Large Desktop Monitors Breakpoint */
+@media screen and (min-width: 1024px) {
+    .header, .hero-section, .projects-section {
+        padding-left: 10%;
+        padding-right: 10%;
+    }
+
+    .hero-content h1 {
+        font-size: 4.5rem;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(3, 1fr); /* Expands beautifully to a 3-column mosaic grid */
+    }
+}
